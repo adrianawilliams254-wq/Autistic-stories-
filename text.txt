@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Autism Stories</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Georgia', serif;
+    background: #f7f1e8;
+    color: #3a3a4a;
+    line-height: 1.7;
+  }
+  header {
+    background: linear-gradient(135deg, #c9b8e8, #b8d8e8);
+    text-align: center;
+    padding: 60px 20px;
+  }
+  header h1 {
+    margin: 0;
+    font-size: 2.8rem;
+    color: #4a3f6b;
+  }
+  header p {
+    font-size: 1.2rem;
+    max-width: 650px;
+    margin: 15px auto;
+  }
+  nav {
+    background: #ffffff;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 15px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  }
+  nav button {
+    background: #e8dff5;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 30px;
+    font-size: 1rem;
+    cursor: pointer;
+    color: #4a3f6b;
+    font-family: inherit;
+  }
+  nav button:hover { background: #d8c8ee; }
+  .page { display: none; padding: 40px 20px; max-width: 850px; margin: 0 auto; }
+  .page.active { display: block; }
+  .card {
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 25px;
+    margin: 20px 0;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+  }
+  textarea, input {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 1rem;
+    margin: 10px 0;
+  }
+  textarea { min-height: 200px; resize: vertical; }
+  .submit-btn {
+    background: #b8d8e8;
+    border: none;
+    padding: 14px 30px;
+    border-radius: 30px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    color: #2f4a5a;
+    font-family: inherit;
+  }
+  .submit-btn:hover { background: #a5cde0; }
+  .story-title { color: #6b5b95; margin-top: 0; }
+  .welcome {
+    text-align: center;
+    font-size: 1.15rem;
+  }
+  footer {
+    text-align: center;
+    padding: 30px;
+    color: #888;
+    font-size: 0.95rem;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>💛 Our Autism Stories</h1>
+  <p>A safe, kind space for autistic people to share what life is really like for them.</p>
+</header>
+
+<nav>
+  <button onclick="showPage('home')">🏠 Home</button>
+  <button onclick="showPage('stories')">📖 Read Stories</button>
+  <button onclick="showPage('share')">✍️ Share Your Story</button>
+  <button onclick="showPage('about')">💛 About</button>
+</nav>
+
+<section id="home" class="page active">
+  <div class="card welcome">
+    <h2>Welcome</h2>
+    <p>This is a safe, kind space for autistic people to share what life is really like for them.</p>
+    <p>The hard days. The happy days. The days you feel misunderstood. The days you’re just you.</p>
+    <p><strong>Your story matters. You matter.</strong></p>
+    <p>Take your time. You are not alone here 🫶</p>
+  </div>
+</section>
+
+<section id="stories" class="page">
+  <h2>📖 Everyone's Stories</h2>
+  <div id="storyList">
+    <div class="card">
+      <h3 class="story-title">My Story</h3>
+      <p>This is where your story will appear. Be brave, you are so loved.</p>
+    </div>
+  </div>
+</section>
+
+<section id="share" class="page">
+  <div class="card">
+    <h2>✍️ Share Your Story</h2>
+    <p>Write whatever you want. There is no right or wrong way.</p>
+    <input type="text" id="storyName" placeholder="Your name (or nickname)">
+    <input type="text" id="storyTitle" placeholder="Give your story a title">
+    <textarea id="storyText" placeholder="Tell us what it's like for you..."></textarea>
+    <button class="submit-btn" onclick="addStory()">Post My Story 💛</button>
+  </div>
+</section>
+
+<section id="about" class="page">
+  <div class="card">
+    <h2>💛 About This Space</h2>
+    <p>Our Autism Stories was made so every autistic voice can be heard.</p>
+    <p>We believe every story is important. No one should feel alone.</p>
+    <p>Please always be kind here. This is a gentle place.</p>
+  </div>
+</section>
+
+<footer>
+  Made with love 💛 Our Autism Stories
+</footer>
+
+<script>
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    window.scrollTo(0, 0);
+  }
+
+  function addStory() {
+    const name = document.getElementById('storyName').value.trim();
+    const title = document.getElementById('storyTitle').value.trim();
+    const text = document.getElementById('storyText').value.trim();
+
+    if (!name || !title || !text) {
+      alert("Please fill in your name, title and story 💛");
+      return;
+    }
+
+    const list = document.getElementById('storyList');
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `<h3 class="story-title">${title}</h3><p><strong>${name}</strong></p><p>${text.replace(/\n/g, '<br>')}</p>`;
+    list.prepend(card);
+
+    document.getElementById('storyName').value = '';
+    document.getElementById('storyTitle').value = '';
+    document.getElementById('storyText').value = '';
+    showPage('stories');
+  }
+</script>
+
+</body>
+</html>
